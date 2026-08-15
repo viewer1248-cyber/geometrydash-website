@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VenzorX GD Hub</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        color: white;
+        background:
+            radial-gradient(circle at 15% 10%, #1b2c61, transparent 30%),
+            radial-gradient(circle at 85% 15%, #4c145d, transparent 28%),
+            linear-gradient(180deg, #070b18, #090d1d 55%, #050811);
+    }
+
+    nav {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 6%;
+        background: rgba(7, 11, 24, 0.85);
+        backdrop-filter: blur(15px);
+        border-bottom: 1px solid #ffffff15;
+    }
+
+    .logo {
+        font-size: 22px;
+        font-weight: 900;
+    }
+
+    .logo span {
+        color: #42e8ff;
+    }
+
+    nav a {
+        color: #9aa9c7;
+        text-decoration: none;
+        margin-left: 25px;
+        font-weight: bold;
+    }
+
+    nav a:hover {
+        color: #42e8ff;
+    }
+
+    .hero {
+        min-height: 80vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 80px 20px;
+    }
+
+    .cube {
+        width: 90px;
+        height: 90px;
+        margin: 0 auto 30px;
+        border-radius: 15px;
+        background: linear-gradient(135deg, #42e8ff, #9b5cff);
+        transform: rotate(8deg);
+        box-shadow: 0 0 40px #42e8ff66;
+        position: relative;
+    }
+
+    .cube::after {
+        content: "";
+        position: absolute;
+        inset: 20px;
+        border: 5px solid white;
+        border-radius: 5px;
+    }
+
+    .hero h1 {
+        font-size: clamp(55px, 9vw, 120px);
+        line-height: 0.9;
+        margin: 0;
+        letter-spacing: -5px;
+        background: linear-gradient(
+            90deg,
+            #42e8ff,
+            white,
+            #ff4fd8
+        );
+        -webkit-background-clip: text;
+        color: transparent;
+    }
+
+    .hero p {
+        max-width: 720px;
+        margin: 30px auto;
+        color: #9aa9c7;
+        font-size: 18px;
+        line-height: 1.7;
+    }
+
+    .button {
+        display: inline-block;
+        padding: 14px 22px;
+        margin: 8px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 900;
+        color: #06101a;
+        background: #42e8ff;
+        transition: 0.2s;
+    }
+
+    .button:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 0 25px #42e8ff66;
+    }
+
+    .button.alt {
+        background: #ffffff12;
+        color: white;
+        border: 1px solid #ffffff20;
+    }
+
+    section {
+        max-width: 1100px;
+        margin: auto;
+        padding: 80px 6%;
+    }
+
+    .eyebrow {
+        color: #42e8ff;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        font-size: 13px;
+        font-weight: 900;
+    }
+
+    h2 {
+        font-size: 45px;
+        margin: 10px 0 35px;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+
+    .card {
+        background: linear-gradient(
+            145deg,
+            #111a31,
+            #0d1428
+        );
+        border: 1px solid #ffffff12;
+        border-radius: 20px;
+        padding: 28px;
+        transition: 0.25s;
+    }
+
+    .card:hover {
+        transform: translateY(-7px);
+        border-color: #42e8ff66;
+        box-shadow: 0 15px 40px #00000044;
+    }
+
+    .icon {
+        font-size: 35px;
+    }
+
+    .card h3 {
+        margin: 15px 0 10px;
+        font-size: 22px;
+    }
+
+    .card p {
+        color: #9aa9c7;
+        line-height: 1.6;
+    }
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+        margin-top: 25px;
+    }
+
+    .stat {
+        padding: 25px 10px;
+        text-align: center;
+        background: #ffffff08;
+        border: 1px solid #ffffff10;
+        border-radius: 18px;
+    }
+
+    .stat b {
+        display: block;
+        font-size: 35px;
+        color: #42e8ff;
+    }
+
+    .stat span {
+        color: #9aa9c7;
+    }
+
+    .levels {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .difficulty {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 50px;
+        background: #9b5cff22;
+        color: #c9a9ff;
+        font-size: 12px;
+        font-weight: 900;
+    }
+
+    .progress {
+        height: 7px;
+        margin-top: 18px;
+        background: #ffffff10;
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    .progress div {
+        height: 100%;
+        background: linear-gradient(
+            90deg,
+            #42e8ff,
+            #9b5cff
+        );
+    }
+
+    .credit {
+        text-align: center;
+        padding: 80px 20px;
+        background: #0d1428;
+        border-top: 1px solid #ffffff10;
+    }
+
+    .credit strong {
+        color: #42e8ff;
+        font-size: 25px;
+    }
+
+    footer {
+        text-align: center;
+        padding: 25px;
+        color: #65728e;
+    }
+
+    @media (max-width: 800px) {
+        .grid,
+        .levels {
+            grid-template-columns: 1fr;
+        }
+
+        .stats {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        nav div:last-child {
+            display: none;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">
+        ◈ <span>VENZORX</span> GD HUB
+    </div>
+
+    <div>
+        <a href="#about">About</a>
+        <a href="#levels">Levels</a>
+        <a href="#tips">Tips</a>
+    </div>
+</nav>
+
+
+<header class="hero">
+
+    <div>
+
+        <div class="cube"></div>
+
+        <div class="eyebrow">
+            Geometry Dash • VenzorX
+        </div>
+
+        <h1>
+            BREAK THE<br>
+            GRAVITY.
+        </h1>
+
+        <p>
+            Welcome to the Geometry Dash corner of
+            <b>VenzorX</b>.
+            Explore demons, sharpen your wave,
+            survive the choke points, and pretend
+            that 97% was totally intentional.
+        </p>
+
+        <a class="button" href="#levels">
+            EXPLORE LEVELS
+        </a>
+
+        <a class="button alt" href="#tips">
+            GET BETTER
+        </a>
+
+    </div>
+
+</header>
+
+
+<section id="about">
+
+    <div class="eyebrow">
+        The Game
+    </div>
+
+    <h2>
+        One tap. Infinite pain.
+    </h2>
+
+    <div class="grid">
+
+        <div class="card">
+
+            <div class="icon">🟦</div>
+
+            <h3>Cube</h3>
+
+            <p>
+                Jump, dodge and pray.
+                The classic Geometry Dash experience
+                condensed into one suspiciously square object.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">〰️</div>
+
+            <h3>Wave</h3>
+
+            <p>
+                Hold to rise, release to fall.
+                Easy to explain. Absolutely not easy
+                when the corridor becomes microscopic.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">👹</div>
+
+            <h3>Demons</h3>
+
+            <p>
+                From Easy Demons to Hard Demons,
+                every difficulty has a new way to humble you.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="stats">
+
+        <div class="stat">
+            <b>∞</b>
+            <span>Attempts</span>
+        </div>
+
+        <div class="stat">
+            <b>1</b>
+            <span>Tap Required</span>
+        </div>
+
+        <div class="stat">
+            <b>100%</b>
+            <span>Possible</span>
+        </div>
+
+        <div class="stat">
+            <b>97%</b>
+            <span>Emotional Damage</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section id="levels">
+
+    <div class="eyebrow">
+        Level Zone
+    </div>
+
+    <h2>
+        Demons on the radar
+    </h2>
+
+    <div class="levels">
+
+
+        <div class="card">
+
+            <span class="difficulty">
+                EASY DEMON
+            </span>
+
+            <h3>
+                Warm-Up Run
+            </h3>
+
+            <p>
+                Good for getting your fingers warmed up
+                before you start blaming your mouse.
+            </p>
+
+            <div class="progress">
+                <div style="width:42%"></div>
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <span class="difficulty">
+                MEDIUM DEMON
+            </span>
+
+            <h3>
+                Wave Reactor
+            </h3>
+
+            <p>
+                A wave-heavy challenge where control
+                matters more than raw speed.
+            </p>
+
+            <div class="progress">
+                <div style="width:61%"></div>
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <span class="difficulty">
+                HARD DEMON
+            </span>
+
+            <h3>
+                Cold Sweat
+            </h3>
+
+            <p>
+                Tight gameplay, nasty transitions,
+                and absolutely no mercy.
+            </p>
+
+            <div class="progress">
+                <div style="width:78%"></div>
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <span class="difficulty">
+                EXTREME DEMON
+            </span>
+
+            <h3>
+                Death Corridor
+            </h3>
+
+            <p>
+                For players who looked at a normal gap
+                and thought: "make it smaller."
+            </p>
+
+            <div class="progress">
+                <div style="width:94%"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section id="tips">
+
+    <div class="eyebrow">
+        Skill Lab
+    </div>
+
+    <h2>
+        How to suffer less
+    </h2>
+
+    <div class="grid">
+
+        <div class="card">
+
+            <h3>🎯 Practice Mode</h3>
+
+            <p>
+                Break difficult sections into tiny chunks.
+                Consistency beats repeatedly throwing yourself
+                at 0%.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>🧠 Learn The Pattern</h3>
+
+            <p>
+                Don't just memorize clicks.
+                Learn why each click works,
+                especially around transitions.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>⚡ Stay Consistent</h3>
+
+            <p>
+                If you keep dying at the same spot,
+                practice that section specifically.
+                The demon has identified your tax bracket.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<div class="credit">
+
+    <div class="eyebrow">
+        Creator
+    </div>
+
+    <p>
+        Website designed for the Geometry Dash community.
+    </p>
+
+    <br>
+
+    <strong>
+        CREATED & CREDITED TO VENZORX
+    </strong>
+
+</div>
+
+
+<footer>
+
+    VenzorX GD Hub • Fan-made Geometry Dash Website
+
+</footer>
+
+</body>
+</html>
